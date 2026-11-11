@@ -31,6 +31,15 @@ sapevamo e ci sembrava la forma naturale: la specializzazione è la risposta ist
 software. Un agente che fa tutto è sospetto; cinque agenti con un mestiere a testa sono ordinati, si
 leggono bene in un diagramma, si spiegano bene in una recensione.
 
+Il nome di quella forma l'ho trovato dopo. Il 3 settembre 2026 x.ai ha
+pubblicato [«Designing Grok Bot for a world of persistent agents»](https://x.ai/news/designing-grok-bot),
+e la loro premessa è la diagnosi del nostro disagio: *«volevamo progettare per un agente che persiste
+al di là di ogni singola sessione e che può portarsi addosso una responsabilità da solo»*. Nella loro
+grammatica un Bot è *«un agente persistente con identità, memoria, runtime e strumenti propri»*, e la
+[documentazione](https://docs.x.ai/grok-bot/overview) aggiunge che più Bot *«lavorano insieme, come
+una vera squadra»* sopra un computer condiviso nel cloud. Ruoli che durano, ognuno con il suo contesto,
+invece di sessioni che si aprono e si chiudono: era la nostra casa.
+
 E in effetti quella casa funzionava, per pezzi. Enrico scriveva codice in un albero suo, Renato
 cercava, Orfeo teneva la memoria, Debora progettava. Il problema non era nessuno di loro: era **la
 stanza**. Cinque attori, cinque conversazioni, un albero condiviso e un solo operatore — io — che
