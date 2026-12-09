@@ -1,7 +1,7 @@
 +++
 title = "Beyond the Kubernetes Castle: Why I Am Moving TazLab onto Fly.io MicroVMs"
 date = 2026-12-09T10:40:00+01:00
-draft = true
+draft = false
 description = "After almost a year on Kubernetes and the emergency move to Hetzner, the lab changes course: why three cloud virtual machines for four static sites no longer made sense, the KVM limit on shared VPSs when isolating the agents, and the first leg of the migration to Fly.io."
 tags = ["kubernetes", "flyio", "microvm", "caddy", "hetzner", "vault", "devops", "migration"]
 author = "Tazzo"
