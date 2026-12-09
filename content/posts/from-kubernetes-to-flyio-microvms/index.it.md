@@ -34,7 +34,7 @@ Finché il cluster girava sul Mini PC di casa, l'unica spesa ricorrente nel clou
 ### 1. Tre macchine virtuali nel cloud per servire quattro siti statici
 Per mantenere in vita il cluster su Hetzner stavo pagando **tre macchine virtuali cloud** di taglia media (`cx33`): una per Vault (`lushycorp-vm`), una per il Control Plane (`k8s-cp-01`) e una per il Worker (`k8s-wk-01`), oltre ai due volumi Longhorn da 40 GB e a due Load Balancer dedicati.
 
-Sostenere un costo mensile di questo ordine per esporre pubblicamente quattro siti statici (blog, wiki, pagina di Ambrogio e portale principale) più due piccole applicazioni web (`teaching` e `halloween`) non era più giustificabile. La complessità operativa e la spesa fissa erano diventate sproporzionate rispetto al carico reale.
+Sostenere un costo mensile di questo ordine per esporre pubblicamente quattro siti statici (blog, wiki, pagina di Ambrogio e portale principale) più una piccola applicazione web (`teaching`) non era più giustificabile. La complessità operativa e la spesa fissa erano diventate sproporzionate rispetto al carico reale.
 
 ### 2. L'esigenza delle microVM per isolare gli agenti
 Il secondo motivo nasce dall'evoluzione stessa del laboratorio. Negli ultimi mesi il focus del TazLab si è spostato sempre più sugli **agenti AI autonomi** (come Ada e gli ambienti operativi di TazPod) che leggono repository, eseguono comandi ed editano codice in autonomia.
@@ -54,11 +54,11 @@ Anche in questo passaggio non manca una componente di sperimentazione consapevol
 
 ## Fase 1: Migrare il fronte web (`tazlab-web`) senza riscrivere nulla
 
-La prima prova concreta riguardava il livello più esposto ma anche più immediato: portare fuori dal cluster tutti i siti pubblici del dominio `tazlab.net` (blog, wiki, `ambrogio.tazlab.net`, `teaching.tazlab.net` e `halloween.tazlab.net`).
+La prima prova concreta riguardava il livello più esposto ma anche più immediato: portare fuori dal cluster tutti i siti pubblici del dominio `tazlab.net` (blog, wiki, `ambrogio.tazlab.net` e `teaching.tazlab.net`).
 
 ### Le scelte implementative: perché una sola macchina multi-container
-Su Fly.io l'approccio istintivo sarebbe stato creare cinque applicazioni distinte, ciascuna con la propria Fly Machine e il proprio indirizzo. Ho valutato questa strada e l'ho scartata per tre motivi pratici:
-1. Cinque macchine indipendenti moltiplicano i punti di gestione, i certificati e le finestre di risveglio (*cold start*).
+Su Fly.io l'approccio istintivo sarebbe stato creare quattro applicazioni distinte, ciascuna con la propria Fly Machine e il proprio indirizzo. Ho valutato questa strada e l'ho scartata per tre motivi pratici:
+1. Quattro macchine indipendenti moltiplicano i punti di gestione, i certificati e le finestre di risveglio (*cold start*).
 2. I tre siti Hugo compilati da Nginx consumano pochissima memoria a riposo; dedicarvi tre VM separate spreca risorse.
 3. Un unico punto di ingresso semplifica il routing per hostname e l'osservabilità dei log HTTP.
 
@@ -66,9 +66,9 @@ Ho scelto quindi di sfruttare il supporto **multi-container all'interno di una s
 
 - **Un container `caddy:2-alpine` davanti a tutti**, in ascolto sulla porta `:80`, che funge da reverse proxy per `Host` e gestisce i redirect permanenti dell'apex (`tazlab.net`, `www.tazlab.net`, `lab.tazlab.net`) verso `blog.tazlab.net`.
 - **Tre container Nginx interni** (`tazzo/tazlab-blog`, `tazzo/tazlab-wiki`, `tazzo/tazlab-ambrogio-site`), in ascolto esclusivamente su `127.0.0.1` alle porte `8001`, `8002` e `8003`.
-- **Due backend applicativi Python/Uvicorn** (`tazzo/tazlab-teaching` sulla porta `8081` e `tazzo/tazlab-halloween` sulla porta `8082`), anch'essi rilegati su loopback locale.
+- **Un backend applicativo Python/Uvicorn** (`tazzo/tazlab-teaching` sulla porta `8081`), anch'esso rilegato su loopback locale.
 
-Poiché tutti i container dentro la stessa Fly Machine condividono il network namespace di loopback, il traffico interno tra Caddy e i cinque servizi viaggia su `127.0.0.1` senza attraversare reti esterne né richiedere mesh aggiuntive.
+Poiché tutti i container dentro la stessa Fly Machine condividono il network namespace di loopback, il traffico interno tra Caddy e i quattro servizi viaggia su `127.0.0.1` senza attraversare reti esterne né richiedere mesh aggiuntive.
 
 ```toml
 app = "tazlab-web"
@@ -127,11 +127,6 @@ E nel `Caddyfile` del container `proxy`, il routing resta essenziale e leggibile
 	@teaching_host host teaching.tazlab.net
 	handle @teaching_host {
 		reverse_proxy 127.0.0.1:8081
-	}
-
-	@halloween_host host halloween.tazlab.net
-	handle @halloween_host {
-		reverse_proxy 127.0.0.1:8082
 	}
 }
 ```
