@@ -1,94 +1,62 @@
----
-title: "Ada: a house of agents that does not fall asleep"
-date: 2026-10-28
-draft: true
-tags: ["agents", "ada", "podman", "systemd", "debugging", "observability"]
----
++++
+title = "Ada: a house of agents that does not fall asleep"
+date = 2026-11-18T10:40:00+01:00
+draft = false
+description = "Ada is the lab's multi-agent orchestrator: a housekeeper and a team of agents with written roles and mandates. The night of the migration to Hetzner, the seven problems encountered, the solutions adopted, and the five operating rules born from those errors."
+tags = ["agents", "ada", "orchestration", "security", "reliability"]
+author = "Tazzo"
++++
 
-> Working material for the Ada article (nothing written about it so far). Facts measured on the
-> night of 27–28 October 2026, with the numbers that actually mattered.
+I had never written about Ada on this blog. Since October, however, she is the part of the lab that works the most: while I teach, she keeps activities in order. In this article I introduce her, starting from the night when her migration to a new machine nearly stopped her.
 
-## What it is
+## What Ada is
 
-Ada is a **house**: a durable engine (Node 24 + TypeScript, SQLite) and a team of agents sharing one
-database and one machine. Not "a chatbot": an administrator (Ada), an engineer (Enrico), a researcher
-(Renato), an organizer (Orfeo), a designer (Debora), plus engineers created at runtime (Teo, Alice).
-Each has a role, a tool set and a written mandate.
+Ada is a multi-agent orchestrator written in TypeScript. A durable engine coordinates a team of agents that share one database and one machine. Ada administers the work, Enrico handles engineering tasks, Renato does research, Orfeo organizes, Debora designs, and other agents are created when needed.
 
-The night's move: from **LXC on Proxmox** to a **Podman container on a Hetzner VM**, losing neither
-the database nor the way to govern it.
+Each agent has a role, a defined set of tools, and a written mandate stating what it may do. The mandate matters: an agent without explicit boundaries may intervene where it should not, or stop and wait for instructions. Defining roles and permissions in advance reduces both risks.
 
-## The installation mistake (the root of everything)
+## The migration and its problems
 
-The code had been copied **into the image** (`COPY app/ /app/`). It sounds right in an immutable
-world, but for an agent that **edits its own code** it is wrong: a restart reloads the same image,
-therefore the same commit. Nine restarts changed nothing, and it looked like "the container does not
-restart". In the LXC the code lived on the **volume**: `git checkout` + restart = new code.
+Between 27 and 28 October I moved Ada from an LXC container on the home PC to a Podman container on a Hetzner machine. Seven problems occurred during the migration. I describe them in order, with cause and solution.
 
-Hence the correct design, which Ada herself had already written in a commit:
+**1. Code inside the image.** Ada's code had been copied inside the container image. That is normal practice for a program that does not change, but Ada modifies her own code: restarting the container reloaded the same image and therefore the same code. Nine restarts produced no effect. The solution was to move the code to a persistent volume and keep only the runtime environment in the image.
 
-> **code in a volume, image only for the environment.**
+**2. A truncated secret.** A secret-reading command, used with an option for single-line values, truncated a multi-line certificate. The system received only the header, 27 bytes, and rejected the certificate. The cause was the wrong option, not the certificate. The solution was to use the full read for multi-line secrets.
 
-## The night's seven failures (with numbers)
+**3. The engine runs the working directory.** A half-written file, referencing a function that did not exist, prevented the engine from starting, because the engine runs the code in the working directory rather than the last complete commit. From outside, it looked as if the container did not restart. The solution was to start the engine only from complete, verified commits.
 
-1. **Code in the image** → no deploy possible (nine restarts, zero effect).
-2. **`gopass show -o` truncates multi-line secrets** → Vault's CA arrived as a 27-byte header; VSO:
-   *no valid certificates found*. The CA was there; the flag was wrong.
-3. **The engine runs the working tree, not the commit** → a half-written `src/restart.ts` (an import of
-   `liveRestartUnits` that did not exist) killed it on import. From outside: "the container does not
-   restart".
-4. **One roster row without a conversation id killed `/agents`**:
-   *Document pi.live requires a conversation ID* → the panel lost every channel, and Teo's page
-   answered 500 (which is why he "said nothing").
-5. **`request_restart` lied**: *"interrupted and may have partially run"*, zero boot lines.
-6. **Queue pump with no ceiling**: **4560** lines of `told an idle orchestrator it has work ready`; and
-   the deploy lock armed for **90 minutes** with its 30-minute valve never firing.
-7. **`.backup` livelock**: on a database being written the copy restarts at every commit and never
-   finishes; the deploy hung in the snapshot (same root as the flood).
+**4. One incomplete row blocked the panel.** One row in the agent roster lacked a conversation identifier. The error brought down the whole control panel, not just that agent's page. The solution was to isolate errors: a defective row must be reported and skipped, not block everything.
 
-Around them: **363 `tool failed`**, **41 `stop=error` turns** without the cause in the log, **72**
-recorded health failures and **28** automatic recoveries.
+**5. An unreliable restart command.** The restart command replied that the operation had been interrupted and possibly partially executed, but the process had not restarted. A message like that does not tell you what happened. The solution was a simple, verifiable restart channel: a signal file that triggers the restart, and a log line confirming the new process has started.
 
-## What exists now
+**6. A queue without a limit.** The mechanism that reports pending work produced 4560 notifications addressed to an idle orchestrator, and a deployment lock stayed active for 90 minutes without its 30-minute safety valve firing. The solution was to cap the number of notifications, with growing pauses between attempts, and to verify that locks actually expire.
 
-- **Home on a volume** (`/srv/ada/prod/home` → `/home/ada`); image `ada-env` with node, git, sqlite3,
-  curl, poppler, **systemd**.
-- **systemd inside the container**: `ada.service` (engine) + `ada-hubd` (supervisor). Restarting your
-  own process is a command, not an external intervention: pid 198 → 266 → 851, container untouched.
-- **A restart channel that cannot lie**: `touch /home/ada/data/.restart` → path unit → restart.
-- **Deploy with an external verdict** (host side): health names the commit, ≥5 agents, `quick_check`,
-  and **a real turn with a marker**; if one is red, roll back to the commit that was running, and the
-  candidate stays on `wip/<sha>`. It refuses a dirty tree: `refused: dirty tree`.
-- **An independent guard**: `ada-guard.timer` every 2 minutes.
-- **Ada can delegate**: `subagent` (cap 1+4) and her children are **read-only** — verified:
-  `read, recall, list_agents, agent_status, journal, skill_list, skill_read, catalog_document,
-  find_document, documents_list, search_history`; **no bash, no write, no edit**.
-- **`inspect`: the readers' raw eyes** — git, journalctl, a forced read-only SELECT, local HTTP. A
-  closed command list, **no shell**: looking cannot become touching.
-- **Settings API**: `GET/POST /agents/:name/settings` → role mandate, live/pending caps, limits.
+**7. A backup copy that never finished.** The database copy, running while the database was being written, restarted at every change and never completed, blocking deployment. The solution was a copy method consistent with ongoing writes, separated from the deployment procedure.
 
-## The "no-silence" contract (the article's core)
+Overall, that night we recorded 363 failed tool calls, 41 turns closed in error without the cause in the log, 72 faults reported by health checks, and 28 automatic recoveries. It was not an unlucky night: it was a system that needed fixing in several places.
 
-Five invariants born from the failures:
+## The five rules adopted
 
-1. **No wait without an owner and a deadline.** An agent idle with open work is a fault.
-2. **No tool may lie.** The verdict comes from the world: a boot line, a result file.
-3. **Every loop has a ceiling and a backoff.** 4560 notifications are not a system talking: it is noise.
-4. **A failing gate names the blocker** (`tests/deploy.ts: 13 vs 0`), not "48 errors".
-5. **Whoever gives up says so, with a receipt.** Inert `escalated` is not a decision.
+From that night's problems we derived five operating rules:
 
-And the architectural consequence: **one actor does the switch** (the host); the agents write the code.
-Two supervisors with two ideas of "what is running" are the bug, not the cure.
+1. **Every wait has an owner and a deadline.** If an agent is idle with open work, the system treats it as a fault and reports it.
+2. **The outcome of an operation must be verified, not declared.** A restart has succeeded when the new process writes its startup line, not when the command replies.
+3. **Every repeated cycle has a limit and a growing pause.** Notifications and attempts must not accumulate unchecked.
+4. **A blocking check must name the precise problem.** Stating which check failed and with what values allows intervention; a total error count is not enough.
+5. **Whoever gives up a task must declare and record it.** Passing a problem upward without a clear record leaves the work without an owner.
 
-## Still open (the next episode)
+There is also an architectural rule: replacing the running code is done by one component only, the host; the agents write the code. If two components both decide what is running, their information will eventually diverge.
 
-- The **settings menu** in the panel (API ready): mandate visible and editable, caps by hand.
-- **Log discipline**: `stop=error` with a cause, `tool failed` with the error, `turn done` in one line,
-  `restart-announced` once per commit instead of every boot.
-- The engineers to be **unfrozen** for the operator's work (teaching, halloween).
+## Control and security
 
-## The sentence to keep
+Two choices concern agent control. First: Ada can delegate work to sub-agents, but they operate read-only. They can read, search, and inspect, not write or run commands. Second: deploying a new version requires external verification, checking system health, the number of active agents, database integrity, and a trial turn. If a check fails, the system automatically returns to the previous version.
 
-> It was not the model. It was the context: what an agent sees, what it may touch, and how wide its
-> blast radius is. A good agent in a room with three actors and one shared tree looks stupid; the same
-> agent, isolated, with an external verdict and a deadline, looks like a colleague.
+These choices limit possible damage. An agent that modifies its own code, delegates to other agents, and works without continuous supervision is useful only if its boundaries are clear: what it can see, what it can change, and how far the consequences of an error can spread.
+
+## Conclusion
+
+The main lesson of that night is not about the language model, but about the context in which the agent operates: the information it sees, the tools it can use, and the limits within which it may act. With clear boundaries, external verification, and defined deadlines, the same agent works reliably; without them, even a good model produces unpredictable results.
+
+Open work remains: the settings menu in the panel, more complete error-cause logging, and enabling the engineer agents for ordinary tasks.
+
+One last observation. The permanent team with names and roles, the model we started from, consumes many resources and gets stuck often. I am evaluating a different model: a single, lean coordinating agent that delegates to workers created for a specific task and then removed. I will write about it in a future article.
