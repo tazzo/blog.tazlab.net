@@ -9,111 +9,87 @@ showReadingTime = false
 showPagination = false
 +++
 
-- Phone: +39 348 809 5252
 - Email: [roberto.tazzoli@gmail.com](mailto:roberto.tazzoli@gmail.com)
-- Location: Borgo Virgilio (MN), Italia
-- Website: [www.tazlab.net](https://www.tazlab.net/)
+- Località: Borgo Virgilio (MN), Italia
+- Sito: [www.tazlab.net](https://www.tazlab.net/)
+- Blog: [blog.tazlab.net](https://blog.tazlab.net/)
 - GitHub: [tazzo](https://github.com/tazzo)
+- LinkedIn: [roberto-tazzoli](https://www.linkedin.com/in/roberto-tazzoli)
+
+## Profilo
+
+Fisico ed ex programmatore back-end, insegnante di Matematica e Fisica dal 2013. Negli ultimi anni il mio tempo libero è tornato all'informatica con intensità da tempo pieno: ho costruito e gestisco una piattaforma cloud-native personale e un orchestratore di agenti AI in produzione. Il mio interesse principale è portare tecnologie AI dentro le aziende e costruire le strutture per usarle e farle crescere in modo affidabile: platform engineering, DevOps, MLOps e automazione agentica.
 
 ## Progetti
 
-### **Ambrogio — Personal Agent Orchestrator** -- **Progetto personale**
+### Ada — orchestratore di agenti AI
 
-**Il problema**: lavorare con molti agenti — alcuni pilotati, altri i terminali che si usano normalmente (Codex, Claude Code) — e tenere traccia di cosa stanno facendo: chi lavora su cosa, dove è arrivato, diviso per progetto, con un posto solo dove guardare i risultati e i repository in ordine, senza confusione.
+Progetto personale, da ottobre 2026. Orchestratore multi-agente sviluppato in TypeScript con la libreria Pi Durable sul framework Pi Agent: agenti durevoli con checkpoint e ripresa dopo crash e riavvii.
 
-**Come lo risolve**: Ambrogio è un orchestratore di agenti AI e un registro di tracciabilità in un solo binario. Gli agenti esterni si usano nativamente e si interfacciano con lui lavorando i task e producendo i documenti finali — Ambrogio tiene il tracciato. Per lavori più semplici, o per qualunque motivo, è Ambrogio a creare un agente pilotato che fa il lavoro. Sito: [ambrogio.tazlab.net](https://ambrogio.tazlab.net).
+- Un unico agente di coordinamento, volutamente snello, che non svolge il lavoro in prima persona e delega a lavoratori temporanei con ambito definito e scadenza.
+- Mandati scritti, esiti verificati e non dichiarati, limiti ai cicli ripetuti, rinunce registrate: regole nate da problemi reali in produzione.
+- In produzione dal dicembre 2026 come servizio di coordinamento dei miei agenti di lavoro.
 
-**Com'è strutturato**: progetti, e dentro ogni progetto i task diventano code di task con un tetto dichiarato; il motore tiene la catena e la traccia — chi, cosa, quando, e perché la coda si è chiusa.
+### TazLab — piattaforma cloud-native e AI engineering
 
-**Un agente centrale, un solo binario**: niente installazione; cronjob interni lanciano agenti interni o esterni — gli interni leggono e cercano nel motore, gli esterni restano i terminali di sempre; alcuni cronjob servono al sistema per tenere tutto in ordine, altri si configurano per compiti di routine sui progetti.
+Progetto personale, da agosto 2025. Piattaforma autogestita evoluta da server domestico a infrastruttura ibrida con servizi pubblici, documentata articolo per articolo su [blog.tazlab.net](https://blog.tazlab.net).
 
-- **GitHub**: il worker committa nel suo albero e consegna; il motore spinge il ramo, apre la pull request, la fonde dopo il controllo e riporta il tronco locale — un agente non ha la credenziale di GitHub.
-- **Sandbox e segreti**: ogni agente gira in una sandbox *Landlock* (percorsi dichiarati, rete e IPC ristretti), pulita e con scadenza: riceve solo i segreti del suo progetto (`global` + `project`), mai quelli del motore.
-- **Progetti, documenti e le due porte**: un progetto è un posto con una radice, i documenti i testi che un agente scrive (piano, roadmap, stato, revisioni), le consegne rapporti con artefatti verificabili. Go statico con SQLite dentro, pagina, API ed eventi dal binario; porta dell'operatore dietro token, porta degli agenti.
+- Kubernetes su Talos Linux con GitOps (Flux CD), Terraform/Terragrunt, Helm, GitHub Actions.
+- HashiCorp Vault, PKI, certificati mTLS con rotazione automatica, Tailscale, Dex/OIDC, cert-manager.
+- Osservabilità con Prometheus e Grafana; backup e procedure di ripristino verificate, inclusa la migrazione completa dei servizi pubblici su macchina cloud Hetzner nel dicembre 2026.
+- PostgreSQL con pgvector, protocollo MCP, operatività di agenti e modelli LLM in produzione personale.
 
-### **TazLab — piattaforma Cloud-Native & AI Engineering** -- **Progetto personale**
+### Ambrogio — runtime per agenti
 
-Ago 2025 – oggi
+Progetto personale, da gennaio 2026. Runtime headless per agenti AI con protocollo ACP, sandbox e tracciabilità dei compiti.
 
-Progetto personale evoluto da un server con container Docker a una piattaforma enterprise-grade (~80 pod): il salto è stato reso possibile dall'uso professionale degli agenti AI, impiegati per progettare, implementare e mantenere l'intera infrastruttura.
+## Esperienza lavorativa
 
-- **Kubernetes GitOps**: cluster multi-nodo Talos Linux (VM su Proxmox) con Flux CD e Terraform/Terragrunt; bootstrap one-shot in ~12 minuti, senza interventi manuali.
-- **Infrastruttura interamente IaC**: Proxmox, Terraform/Terragrunt (cluster, VM, LXC), Ansible (playbook idempotenti); ogni componente è distruggibile e ricreabile in pochi minuti, con i dati persistenti su S3.
-- **Segreti, PKI e zero-trust**: HashiCorp Vault come unico backend (dynamic secrets, Vault Secrets Operator), PKI a 3 livelli con Root CA offline, mTLS su PostgreSQL con rotazione automatica — zero password applicative; rete Tailscale as-code senza IP pubblici.
-- **Disaster recovery**: backup offsite su S3, recupero autonomo dopo un blackout reale (~10 min), recovery completo da zero in <30 min.
-- **AI Engineering**: *Mnemosyne* (server MCP in Go, memoria semantica pgvector), *Hindsight* (memoria multi-agente, 745+ ricordi), *Ambrogio* (orchestratore di agenti, Go); *TazPod* (CLI Go) come workspace con agenti AI su VM Proxmox — una dedicata all'agente *Hermes* — raggiungibili via SSH/Tailscale.
-- **Agenti AI nei processi**: Claude Code, Codex, OpenCode, Pi, Gemini e OMP dentro GitOps, CI/CD e memoria multi-agente; *Multica* e *Buzz* su Kubernetes come piani di controllo self-hosted. Documentazione su [wiki.tazlab.net](https://wiki.tazlab.net) e [blog.tazlab.net](https://blog.tazlab.net).
+### Insegnante di Matematica e Fisica — Mantova, Italia
 
-## Esperienza Lavorativa
+Settembre 2013 – oggi
 
-### **Insegnante di Matematica e Fisica**, Istituto di istruzione secondaria — Mantova -- Mantova, Italia
+- Insegnamento di Matematica e Fisica nei licei.
+- Amministrazione dell'infrastruttura informatica dell'istituto: sito web, registro elettronico, Google Workspace.
+- Percorsi formativi sull'uso dell'intelligenza artificiale per studenti e personale.
 
-Set 2013 – oggi
+### Programmatore, libero professionista — Bologna, Italia
 
-- **Didattica e Formazione**: insegnamento di Matematica e Fisica nei licei.
-- **Gestione Infrastruttura IT**: amministrazione e manutenzione dell'infrastruttura informatica dell'istituto: sito web scolastico, registro elettronico e piattaforma Google Workspace.
-- **Innovazione e Didattica AI**: progettazione e conduzione di percorsi formativi sull'uso consapevole ed efficace dell'Intelligenza Artificiale Generativa per studenti e personale.
+Novembre 2007 – aprile 2011
 
-### **Programmatore**, Libero Professionista -- Bologna, Italia
+- Progettazione e sviluppo di portali web completi, front-end dinamici e interfacce di amministrazione.
+- Tecnologie: JavaScript, HTML, XML, Python, JSP, Servlet, database SQL.
 
-Nov 2007 – Apr 2011
+### Analista sviluppatore back-end, Objectway — Milano, Italia
 
-Progettazione e sviluppo di portali web completi.
+Novembre 2003 – novembre 2007
 
-- Progettati e sviluppati portali web completi con front-end dinamici e interfacce server-side per la gestione efficiente dei contenuti.
-- Sviluppate interfacce amministrative ad alta usabilità per ottimizzare le operazioni di gestione dei portali.
-- **Competenze Tecniche applicate**: JavaScript, HTML, XML, Python, JSP, Servlet; Database SQL.
+- Sviluppo back-end in team per ING Bank (Conto Arancio) e H3G: moduli di home banking, interfacce di configurazione web, sistemi di notifica.
+- Tecnologie: Java, JavaBeans, database SQL.
 
-### **Analista Sviluppatore Back-End**, Objectway -- Milano, Italia
+### Assegnista di ricerca, Università di Bologna — Bologna, Italia
 
-Nov 2003 – Nov 2007
+Settembre 2001 – novembre 2002
 
-Sviluppo back-end in team (clienti ING Bank e H3G).
+- Sistemi di intelligenza artificiale per la diagnostica medica: reti neurali, algoritmi genetici e Support Vector Machines per immagini mammografiche e dati di DNA microarray.
+- Tecnologie: C, C++, Java.
 
-- **ING Bank — Conto Arancio**: partecipato allo sviluppo e all'integrazione dei moduli back-end per il lancio del primo servizio di home banking in Italia senza filiali fisiche, contribuendo a test e debugging per la stabilità della piattaforma.
-- **H3G**: partecipato allo sviluppo di un'interfaccia di configurazione web per i telefoni cellulari dell'era pre-smartphone e dei primi sistemi di notifica push verso i clienti; contribuito alla realizzazione di componenti back-end in grado di gestire picchi di traffico di migliaia di richieste al secondo.
-- **Tecnologie utilizzate**: Java, JavaBeans, Database SQL.
+## Istruzione
 
-### **Assegnista di Ricerca**, Università degli Studi di Bologna -- Bologna, Italia
+- **SSIS Bologna** — Abilitazione all'insegnamento in Matematica e Fisica, 2007–2009.
+- **CEFRIEL, Politecnico di Milano** — Master in Tecnologia dell'Informazione, 2003–2004.
+- **Università di Bologna** — Laurea in Fisica 110/110, indirizzo elettronico, cibernetico e intelligenza artificiale, 1995–2001.
 
-Set 2001 – Nov 2002
+## Competenze tecniche
 
-Progettazione e sviluppo di sistemi di Intelligenza Artificiale per la diagnostica medica.
+- **Platform e cloud-native:** Kubernetes (Talos Linux), Docker/Podman, Helm, Flux CD, Terraform/Terragrunt, GitHub Actions, Prometheus, Grafana.
+- **AI engineering:** orchestrazione di agenti AI, agenti durevoli, MCP, PostgreSQL con pgvector, operatività LLM.
+- **Sicurezza:** HashiCorp Vault, PKI, mTLS, Tailscale, Dex/OIDC, cert-manager.
+- **Sviluppo:** Go, Python, Bash, TypeScript; Java e C/C++ da esperienza pregressa.
+- **Cloud:** Hetzner (in produzione), AWS, Google Cloud, Cloudflare, Oracle Cloud.
+- **Agenti di coding:** uso abituale e critico, per il codice e per la gestione dell'infrastruttura.
 
-- Progettato e implementato un sistema esperto basato su Reti Neurali e Algoritmi Genetici per l'identificazione automatica di anomalie in immagini mammografiche (diagnosi precoce del tumore al seno).
-- Sviluppati modelli predittivi (SVM, Reti Neurali) per l'analisi di DNA Microarray, finalizzati all'identificazione di marcatori genetici e alla personalizzazione delle terapie.
-- **Competenze Tecniche applicate**: C, C++, Java; Reti Neurali Artificiali, Algoritmi Genetici, Support Vector Machine (SVM).
+## Lingue
 
-## Istruzione e Formazione
-
-### **SSIS Bologna**, Abilitazione all'insegnamento in Matematica e Fisica -- Bologna, Italia
-
-2007 – 2009
-
-### **CEFRIEL — Politecnico di Milano**, Master di II livello in Tecnologia dell'Informazione -- Milano, Italia
-
-2003 – 2004
-
-### **Università degli Studi di Bologna**, Laurea (110/110) in Fisica — Indirizzo Elettronico, Cibernetico, Intelligenza Artificiale -- Bologna, Italia
-
-1995 – 2001
-
-## Competenze Linguistiche
-
-**Lingua madre:** Italiano
-
-**Inglese:** B2
-
-## Competenze Tecniche
-
-**Platform Engineering & Cloud-Native:** Proxmox VE come base + infrastruttura interamente IaC: Terraform/Terragrunt (cluster, VM, LXC), Ansible (configurazione e installazione tooling, playbook idempotenti) e GitOps con Flux CD per il cluster; Kubernetes (Talos Linux), Docker/Podman, Helm, CI/CD (GitHub Actions); ambiente distruggibile e ricreabile in pochi minuti, dati persistenti su S3; storage distribuito (Longhorn), osservabilità (Prometheus, Grafana, alerting).
-
-**MLOps & AI Infrastructure:** Deploy containerizzato di servizi di inferenza e memoria semantica su Kubernetes; PostgreSQL + pgvector (embeddings, ricerca vettoriale); protocollo MCP (server e client); operatività LLM end-to-end (Hindsight, Mnemosyne): migrazione e audit di basi di conoscenza, gestione di quota e rate-limit, monitoraggio e recovery; orchestrazione di agenti AI integrati in processi GitOps/CI-CD.
-
-**Sicurezza & Zero-Trust:** HashiCorp Vault (PKI, dynamic secrets, Vault Secrets Operator), certificati mTLS con rotazione automatica, rete privata Tailscale as-code, cert-manager, Let's Encrypt, Dex/OIDC.
-
-**Sviluppo Software:** Go, Python, Bash (attivi); Java, C/C++ (pregressa esperienza); Git.
-
-**Cloud Provider:** AWS, Hetzner (in produzione), Google Cloud, Cloudflare, Oracle Cloud (OCI).
-
-**AI Agents — uso professionale attivo:** Claude Code, Codex, OpenCode, Pi, Gemini, OMP e gli orchestratori di agenti self-hosted *Paperclip*, *Buzz* e *Multica*: impiegati quotidianamente per progettare, implementare e mantenere infrastrutture e processi reali, non solo come assistenti di coding.
+- **Italiano:** lingua madre.
+- **Inglese:** ottima comprensione scritta e orale, anche in ambito tecnico; espressione orale meno fluente per scarso utilizzo negli ultimi anni.

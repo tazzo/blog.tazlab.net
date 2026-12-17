@@ -1,8 +1,8 @@
 +++
-title = "About"
+title = "About me"
 date = 2025-12-20T12:00:00Z
-description = "The technical evolution and journey through physics, code, and AI of a technology enthusiast."
-tags = ["biography", "physics", "computer-science", "ai", "kubernetes"]
+description = "Roberto Tazzoli: physicist, former back-end programmer, mathematics and physics teacher, now focused on platform engineering and AI agents in production."
+tags = ["biography", "physics", "computing", "ai", "kubernetes"]
 author = "Tazzo"
 showAuthor = false
 showDate = false
@@ -10,52 +10,40 @@ showReadingTime = false
 showPagination = false
 +++
 
-From the first electronic circuits to Kubernetes orchestration, the thread running through my path has always been the same: never accepting that a system works without having understood its internal logic. Whether it is hardware or the command line, the goal has each time been to master the system, understand its deeper mechanisms and, where possible, push its limits a little further.
+I am Roberto Tazzoli. I hold a degree in Physics and I have worked as a back-end programmer, as a researcher in artificial intelligence for medical diagnostics and, since 2013, as a mathematics and physics teacher in Mantua. In recent years my free time has returned to computing with full-time intensity: cloud-native infrastructure, AI agents and the systems needed to make them work reliably.
 
-Today Artificial Intelligence and the Cloud are presented as absolute novelties. Those who have followed the evolution of the bits under the hood, however, recognise in them a convergence with what came before. On this page I describe how I went from the screech of the 56k modem to the orchestration of a Kubernetes cluster in my living room.
+On this blog I document that work. The articles describe real problems from my lab, the choices I made and the results, in chronological order for over a year.
 
-## **AI Before Power: The Era of SVMs (1999-2001)**
+## Education and early work
 
-At the end of the 1990s, Artificial Intelligence was, before being a matter of algorithms, a problem of physical limits: the computing power available did not allow classical neural networks to converge in reasonable times.
+I graduated in Physics from the University of Bologna with full marks (110/110), in the electronic, cybernetic and artificial intelligence track. My thesis concerned Support Vector Machines applied to early tumour detection in radiographic images, with algorithms written in C and C++ and a Java interface.
 
-In my degree thesis in **Physics** I addressed that constraint with **Support Vector Machines (SVM)**, applied to the early diagnosis of radiographic tumors. The algorithms were written in **C and C++** for maximum performance, with an interface in **Java**. It was an era in which AI was built with pure mathematics.
+After graduating I worked as a research fellow in Bologna on artificial intelligence systems for medical diagnostics. I then earned a Master's degree in Information Technology at CEFRIEL, Politecnico di Milano.
 
-## **Slackware, RedHat and the 56k Modem**
+From 2003 to 2007 I worked in Milan as a back-end analyst developer at Objectway, for clients such as ING Bank and H3G. From 2007 to 2011 I worked freelance in Bologna, designing and developing web portals.
 
-In those same years I was discovering **Linux**. There were no YouTube tutorials: there were manuals and newsgroups. I installed the first versions of **RedHat** and **Slackware** and configured kernels while the outside world arrived through the twisted-pair telephone line and the screech of the 56k modem. That is where I learned how an operating system works, from the inside.
+## Teaching
 
-## **From the Semantic Web to Enterprise Consulting**
+Since September 2013 I have taught mathematics and physics at a secondary school in Mantua. Alongside teaching, I look after the school's IT infrastructure and run training on the use of artificial intelligence for students and staff.
 
-After an **IT Master's** dedicated to the internet stack and the **Semantic Web** — the idea of making data understandable to machines — I arrived in Milan. Those were the years of enterprise consulting in **Java**, where the modernity of JavaBeans had to talk to **COBOL** systems and to critical SQL databases. A training ground for understanding how complexity is governed at large scale.
+Teaching gave me a skill I also use in technical work: explaining complex systems clearly, distinguishing what is essential from what is detail.
 
-## **Teaching and Web Development**
+## TazLab
 
-The path then moved to teaching Mathematics and Physics, without my ever stopping doing development. During the teaching qualification I worked as a **JavaScript and PHP** programmer, keeping contact with the dynamic web.
+TazLab is the platform I built and have run since 2025. It started as a home lab and became real infrastructure, with public services, backups, monitoring and verified recovery procedures.
 
-In those years I understood that learning a new language (**Python, Haskell, Rust, XML**) is a rapid process if you understand its **paradigms**. Once the logic is clear (functional, imperative, object-oriented), the difference between one language and another is largely syntax.
+I have worked with Kubernetes on Talos Linux, GitOps with Flux CD, Terraform and Terragrunt, HashiCorp Vault, mTLS certificates, Tailscale and observability with Prometheus and Grafana. The infrastructure moved from home hardware to cloud machines and, when hardware failed or needs changed, I migrated the services to new structures. I build declarative infrastructure with infrastructure as code, designed to be rebuilt quickly and repeatably: that is how I run cloud systems, with verified backup and recovery procedures. Every step is documented in the articles on this blog.
 
-## **AI as a Teaching Tool**
+## Ada and AI agents
 
-The circle began to close with the arrival of the new LLMs. At first I used AI for teaching: preparing customised materials for my students and, above all, teaching them to use AI to **improve learning** and not to get around the work.
+The project I work on today is Ada, an AI agent orchestrator developed in TypeScript on Pi Durable, a library for durable agents that keep their state and resume work after a restart.
 
-AI, however, also rekindled the desire to experiment. I needed a working Linux system and, after 15 years, I installed **Linux Mint**. The gap with what I remembered was evident: the Linux world had become simple and elegant. With AI's help I did not have to reread entire manuals for drivers and services; in two days I had a fully working workstation.
+The first model was a permanent team of agents: it consumed too many resources and got stuck often. I replaced it with a single coordinating agent that delegates to temporary workers with a defined scope and deadline. The operating rules came from problems met in production and are described in the articles dedicated to Ada.
 
-## **From the VM to the Mini PC**
+I work routinely with coding agents, critically, both for code and for infrastructure management. The decisions remain mine: the agents execute, I define objectives, constraints and verification criteria.
 
-At that point curiosity had become an operational necessity: I wanted services running 24/7. I rented a VM and used it as a test environment, with AI as a technical senior partner at my side.
+## Today
 
-The services, however, kept growing: **Docker, SQL and NoSQL databases, vector databases for LLMs, n8n for automation, Tailscale for the network.** The rented server was no longer enough. Instead of raising the monthly fee I made the leap: I bought a **Mini PC** with enough RAM, got a domain and started building my homelab.
+My main interest is bringing AI technologies into companies and building the structures that let them be used and scaled reliably: platform engineering, DevOps, MLOps and agentic automation, across industry and services in general, including areas such as logistics and healthcare.
 
-## **Proxmox and Kubernetes**
-
-With AI at hand, the fear of complexity weighed less: reading three hundred pages of a manual to find the ten useful lines was no longer the only way to proceed.
-
-I installed **Proxmox** and then took on **Kubernetes**, the most demanding part of the laboratory. For a home environment it may look disproportionate, but the subject deserved to be studied hands-on. Today my homelab runs on a Kubernetes cluster with **Talos Linux** on Proxmox.
-
-## **Conclusion: A Path Still Open**
-
-Who am I today? A physicist who saw AI being born and who today uses it to reduce the time spent studying and working. I do not know where this road of **high availability, security and scalability** will lead; I know that ahead there is still a great deal to explore.
-
-The next node is already at the top of the list.
-
-*The articles on [blog.tazlab.net](http://blog.tazlab.net) document how I am configuring the cluster and which experiments follow, on the border between physics and cloud.*
+My [CV](/cv/) summarises experience and skills. The articles on this blog are their detailed documentation.

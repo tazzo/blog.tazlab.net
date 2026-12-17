@@ -1,7 +1,7 @@
 +++
 title = "Chi sono"
 date = 2025-12-20T12:00:00Z
-description = "L'evoluzione tecnica e il viaggio tra fisica, codice e IA di un appassionato di tecnologia."
+description = "Roberto Tazzoli: fisico, ex programmatore back-end, insegnante di Matematica e Fisica, oggi concentrato su platform engineering e agenti AI in produzione."
 tags = ["biografia", "fisica", "informatica", "ia", "kubernetes"]
 author = "Tazzo"
 showAuthor = false
@@ -10,52 +10,40 @@ showReadingTime = false
 showPagination = false
 +++
 
-Dai primi circuiti elettronici all'orchestrazione di Kubernetes, il filo che attraversa il mio percorso è sempre lo stesso: non accettare che un sistema funzioni senza averne compreso la logica interna. Che si tratti di hardware o di riga di comando, l'obiettivo è stato di volta in volta padroneggiare il sistema, capirne i meccanismi profondi e, dove possibile, spostarne i limiti un po' più in là.
+Sono Roberto Tazzoli. Ho una laurea in Fisica e ho lavorato come programmatore back-end, come ricercatore in intelligenza artificiale per la diagnostica medica e, dal 2013, come insegnante di Matematica e Fisica a Mantova. Negli ultimi anni il mio tempo libero è tornato all'informatica con intensità da tempo pieno: infrastrutture cloud-native, agenti AI e i sistemi che servono per farli lavorare in modo affidabile.
 
-Oggi l'Intelligenza Artificiale e il Cloud vengono presentati come novità assolute. Chi ha seguito l'evoluzione dei bit sotto il cofano, però, riconosce in queste novità una convergenza con quello che è venuto prima. In questa pagina racconto come sono passato dal fischio del modem 56k all'orchestrazione di un cluster Kubernetes in salotto.
+In questo blog documento quel lavoro. Gli articoli raccontano problemi reali del mio laboratorio, le scelte che ho fatto e i risultati, in ordine cronologico da più di un anno.
 
-## **L'IA prima della potenza: l'era delle SVM (1999-2001)**
+## Formazione e primi lavori
 
-Alla fine degli anni Novanta l'Intelligenza Artificiale era, prima ancora che una questione di algoritmi, un problema di limiti fisici: la potenza di calcolo disponibile non permetteva alle reti neurali classiche di convergere in tempi ragionevoli.
+Mi sono laureato in Fisica all'Università di Bologna con 110/110, indirizzo elettronico, cibernetico e intelligenza artificiale. La tesi riguardava le Support Vector Machines applicate alla diagnosi precoce di tumori in immagini radiografiche, con algoritmi scritti in C e C++ e interfaccia in Java.
 
-Nella mia tesi di laurea in **Fisica** ho affrontato quel vincolo con le **Support Vector Machines (SVM)**, applicate alla diagnosi precoce di tumori radiografici. Gli algoritmi erano scritti in **C e C++** per ottenere la massima prestazione, con un'interfaccia in **Java**. Era un'epoca in cui l'IA si costruiva con la matematica pura.
+Dopo la laurea ho lavorato come assegnista di ricerca a Bologna su sistemi di intelligenza artificiale per la diagnostica medica. Ho poi conseguito un Master in Tecnologia dell'Informazione al CEFRIEL del Politecnico di Milano.
 
-## **Slackware, RedHat e il modem 56k**
+Dal 2003 al 2007 ho lavorato a Milano come analista sviluppatore back-end in Objectway, per clienti come ING Bank e H3G. Dal 2007 al 2011 ho lavorato come libero professionista a Bologna, progettando e sviluppando portali web.
 
-Negli stessi anni scoprivo **Linux**. Non c'erano tutorial su YouTube: c'erano i manuali e i newsgroup. Ho installato le prime versioni di **RedHat** e **Slackware** e ho configurato i kernel mentre il mondo esterno arrivava attraverso il doppino telefonico e il fischio del modem 56k. È lì che ho imparato come funziona un sistema operativo, dall'interno.
+## Insegnamento
 
-## **Dal Semantic Web alla consulenza enterprise**
+Dal settembre 2013 insegno Matematica e Fisica in un istituto secondario di Mantova. Oltre alla didattica, mi occupo dell'infrastruttura informatica della scuola e di percorsi formativi sull'uso dell'intelligenza artificiale per studenti e personale.
 
-Dopo un **Master in IT** dedicato allo stack di internet e al **Semantic Web** — l'idea di rendere i dati comprensibili alle macchine — sono arrivato a Milano. Sono stati gli anni della consulenza enterprise in **Java**, dove la modernità dei JavaBeans doveva dialogare con sistemi **COBOL** e con database SQL critici. Una palestra per capire come si governa la complessità su larga scala.
+L'insegnamento mi ha dato una competenza che uso anche nel lavoro tecnico: spiegare sistemi complessi in modo chiaro, distinguendo ciò che è essenziale da ciò che è dettaglio.
 
-## **Insegnamento e sviluppo web**
+## TazLab
 
-Il percorso è poi passato all'insegnamento di Matematica e Fisica, senza che smettessi di fare sviluppo. Durante l'abilitazione ho lavorato come programmatore **JavaScript e PHP**, mantenendo il contatto con il web dinamico.
+TazLab è la piattaforma che ho costruito e che gestisco dal 2025. È nata come laboratorio domestico ed è diventata un'infrastruttura reale, con servizi pubblici, backup, monitoraggio e procedure di ripristino verificate.
 
-In quegli anni ho capito che imparare un nuovo linguaggio (**Python, Haskell, Rust, XML**) è un processo rapido se si comprendono i **paradigmi**. Una volta chiara la logica (funzionale, imperativa, a oggetti), la differenza tra un linguaggio e l'altro è in gran parte sintassi.
+Ho lavorato con Kubernetes su Talos Linux, GitOps con Flux CD, Terraform e Terragrunt, HashiCorp Vault, certificati mTLS, Tailscale e osservabilità con Prometheus e Grafana. L'infrastruttura è passata da hardware domestico a macchine cloud e, quando l'hardware si è rotto o le esigenze sono cambiate, ho migrato i servizi su nuove strutture. Costruisco infrastrutture dichiarative con infrastructure as code, pensate per essere ricostruite in fretta e in modo ripetibile: è così che gestisco il cloud, con procedure verificate di backup e ripristino. Ogni passaggio è documentato negli articoli di questo blog.
 
-## **L'IA come strumento didattico**
+## Ada e gli agenti AI
 
-Il cerchio ha iniziato a chiudersi con l'arrivo dei nuovi LLM. All'inizio ho usato l'IA per la didattica: preparare materiali personalizzati per i miei studenti e, soprattutto, insegnare loro a usare l'IA per **migliorare l'apprendimento** e non per aggirare il lavoro.
+Il progetto su cui lavoro oggi è Ada, un orchestratore di agenti AI sviluppato in TypeScript su Pi Durable, una libreria per agenti durevoli che conservano lo stato e riprendono il lavoro dopo un riavvio.
 
-L'IA però ha anche riacceso la voglia di sperimentare. Avevo bisogno di un sistema Linux funzionante e, dopo 15 anni, ho installato **Linux Mint**. Il divario rispetto a quello che ricordavo era evidente: il mondo Linux era diventato semplice ed elegante. Con l'aiuto dell'IA non ho dovuto rileggere interi manuali per driver e servizi; in due giorni avevo una workstation perfettamente funzionante.
+Il primo modello era una squadra permanente di agenti: consumava troppe risorse e si bloccava spesso. L'ho sostituito con un unico agente di coordinamento che delega a lavoratori temporanei con ambito definito e scadenza. Le regole di funzionamento sono nate dai problemi incontrati in produzione e sono descritte negli articoli dedicati ad Ada.
 
-## **Dalla VM al Mini PC**
+Lavoro abitualmente con agenti di coding, in modo critico, sia per il codice sia per la gestione dell'infrastruttura. Le decisioni restano mie: gli agenti eseguono, io definisco obiettivi, vincoli e criteri di verifica.
 
-A quel punto la curiosità è diventata una necessità operativa: volevo servizi attivi 24/7. Ho affittato una VM e l'ho usata come ambiente di prova, con l'IA come senior partner tecnico al mio fianco.
+## Oggi
 
-I servizi però crescevano: **Docker, database SQL e NoSQL, database vettoriali per gli LLM, n8n per l'automazione, Tailscale per la rete.** Il server in affitto non bastava più. Invece di aumentare il canone mensile ho fatto il salto: ho comprato un **Mini PC** con RAM sufficiente, ho preso un dominio e ho iniziato a costruire il mio homelab.
+Il mio interesse principale è portare tecnologie AI dentro le aziende e costruire le strutture che permettono di usarle e farle crescere in modo affidabile: platform engineering, DevOps, MLOps e automazione agentica, nell'industria e nei servizi in generale, inclusi ambiti come la logistica e il settore medico.
 
-## **Proxmox e Kubernetes**
-
-Con l'IA a supporto, il timore della complessità ha pesato meno: leggere trecento pagine di manuale per trovare le dieci righe utili non era più l'unico modo di procedere.
-
-Ho installato **Proxmox** e poi ho affrontato **Kubernetes**, la parte più impegnativa del laboratorio. Per un ambiente casalingo può sembrare sproporzionato, ma l'argomento meritava di essere studiato sul campo. Oggi il mio homelab gira su un cluster Kubernetes con **Linux Talos** su Proxmox.
-
-## **Conclusione: un percorso ancora aperto**
-
-Chi sono oggi? Un fisico che ha visto nascere l'IA e che oggi la usa per ridurre i tempi di studio e di lavoro. Non so dove porterà questa strada fatta di **alta disponibilità, sicurezza e scalabilità**; so che davanti c'è ancora molto da esplorare.
-
-Il prossimo nodo è già in cima alla lista.
-
-*Gli articoli su [blog.tazlab.net](http://blog.tazlab.net) documentano come sto configurando il cluster e quali esperimenti seguono, al confine tra fisica e cloud.*
+Il [curriculum](/it/cv/) riassume esperienze e competenze. Gli articoli di questo blog ne sono la documentazione dettagliata.
