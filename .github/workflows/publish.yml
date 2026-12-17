@@ -14,6 +14,16 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Decode base64 cover images
+        run: |
+          for f in content/posts/*/featured.jpg content/posts/*/featured.jpeg content/posts/*/featured.png content/posts/*/featured.webp content/guides/*/featured.jpg content/guides/*/featured.jpeg content/guides/*/featured.png content/guides/*/featured.webp; do
+            [ -f "$f" ] || continue
+            if head -c 4 "$f" | grep -q '^/9j/\|^iVBO\|^UklG'; then
+              echo "Decoding base64 image: $f"
+              base64 -d "$f" > "$f.bin" && mv "$f.bin" "$f"
+            fi
+          done
+
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
