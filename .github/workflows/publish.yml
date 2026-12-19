@@ -16,7 +16,7 @@ jobs:
 
       - name: Decode base64 cover images
         run: |
-          for f in content/posts/*/featured.jpg content/posts/*/featured.jpeg content/posts/*/featured.png content/posts/*/featured.webp content/guides/*/featured.jpg content/guides/*/featured.jpeg content/guides/*/featured.png content/guides/*/featured.webp; do
+          for f in content/posts/*/*.jpg content/posts/*/*.jpeg content/posts/*/*.png content/posts/*/*.webp content/guides/*/*.jpg content/guides/*/*.jpeg content/guides/*/*.png content/guides/*/*.webp; do
             [ -f "$f" ] || continue
             if head -c 4 "$f" | grep -q '^/9j/\|^iVBO\|^UklG'; then
               echo "Decoding base64 image: $f"
