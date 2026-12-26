@@ -26,15 +26,25 @@ My structure takes that principle but adapts it to a working memory shared with 
 
 In tazvault the three levels are domain, topic and item: `<domain>/<topic>/<item>/`. The current domains are `life/`, `tech/` and `work/`, with the `backlog/` of open work treated as a navigable area of its own. The first two levels contain only metadata, in a `META.md` file describing what lies below; from the third level on, the structure is free, with one simple rule: every item has a concise `README.md` and, when it grows, a local index.
 
+![Diagram of the memtree structure: Domain, Topic and Item, with META.md at the first two levels and a README.md per item](structure-en.jpg)
+
+*The three-level structure. Levels 1 and 2 hold only `META.md`: the description of what the branch contains, with no working documents. At level 3 every item has its `README.md` and, below it, a free internal structure.*
+
+`META.md` is not one more document to maintain out of habit: it is the card that lets whoever enters — person or agent — understand in a few lines what that branch contains and whether it is worth descending into. Without it, every new session would have to open folders one by one to rebuild the map; with it, the map is already written where it is needed, and the indexer collects it into the general index.
+
 This predictability has a precise practical effect on the agents' work. An agent entering for the first time does not have to explore blindly: it reads the rules, reads the state of the lab, looks at the open work, then descends into the relevant branch. The structure acts as an orientation protocol and reduces the need for a retrieval system that guesses the context.
 
-Two scripts, and only two, hold the base together: an indexer that regenerates the content map and a link checker that reports broken references. They are pure Bash, with no runtime dependencies: no Python, no Node, no database, no server, no build step. Markdown, Git and system tools. If I change machine or agent, the memory moves with a clone and keeps working.
+Two scripts, and only two, hold the base together: an indexer that regenerates the content map and a link checker that reports broken references. The indexer walks the three levels, reads the `META.md` and `README.md` files and produces a compact `index.md`, one line per item with its description: the map an agent reads at startup to orient itself in a single read, instead of exploring the whole tree and consuming context. The link checker verifies that references between documents point to existing files, because a memory with broken links is an unreliable memory. They are pure Bash, with no runtime dependencies: no Python, no Node, no database, no server, no build step. Markdown, Git and system tools. If I change machine or agent, the memory moves with a clone and keeps working.
 
 ## From tazvault to memtree
 
 At some point it became clear that the interesting part was no longer tazvault itself, but the rule that governs it. That rule could also serve outside my lab, for anyone working with agents that must share a memory without depending on an external service. So I extracted it into a separate project, memtree: a skill for agents, public and MIT-licensed, installable with the standard skill tools, with documentation at [memtree.tazlab.net](https://memtree.tazlab.net). tazvault remains its living example, the real base on which the rule is tested every day; the two share the same indexer, configured in tazvault.
 
-Memtree also carries an offline explorer: a page that opens from the file system, with no server, with the complete tree of the base, full-text search with result previews, links between documents and backlinks. Search works without a network too, which for a working memory is the normal condition, not the exception: I consult it locally, synchronise it with Git when needed, and the absence of a network blocks neither reading nor writing.
+Memtree also carries an offline explorer: an `index.html` generated inside the base, opened from the file system with a double click, with no local server, with the complete tree, full-text search with result previews, inline `README.md` previews, links between documents and backlinks. Search works without a network too, which for a working memory is the normal condition, not the exception: I consult it locally, synchronise it with Git when needed, and the absence of a network blocks neither reading nor writing.
+
+![The memtree offline explorer in the demo on the site: three-level tree on the left, item card with files, preview and backlinks on the right](explorer-demo.jpg)
+
+*The offline explorer in the demo at [memtree.tazlab.net](https://memtree.tazlab.net): on the left the Domain/Topic/Item tree with filter, on the right the selected item's card, with its files, inline preview and backlinks. The same `index.html` is generated in every initialised base and opens from disk, with no network.*
 
 ## Boundaries matter as much as structure
 
