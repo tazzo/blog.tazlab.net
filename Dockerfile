@@ -1,5 +1,5 @@
 # Stage 1: Build static site
-FROM hugomods/hugo:std-0.165.0@sha256:d6bedea8a37598c7fdbd24499917d4d04f6c94c1261fc9855668f68e9848d07d AS builder
+FROM ghcr.io/gohugoio/hugo:v0.173.2@sha256:0529a63bdeefc210bf91fda7beb9db9a9a98bb385e3453b3e3936b6b33a992e1 AS builder
 WORKDIR /src
 
 # 1. Copy themes (Largest and least frequent change)
