@@ -1,6 +1,6 @@
 +++
 title = "Vault e gopass: segreti a livelli per agenti che lavorano davvero"
-date = 2026-12-31T10:00:00+01:00
+date = 2026-12-31T00:45:00+01:00
 description = "Architettura ibrida Vault e gopass: livelli L1 L2 L3, certificati per agente, elevazione temporanea con emittente confinato, rete a minimo privilegio e verifiche a chiavi bloccate."
 tags = ["agents", "vault", "security", "lab", "architecture"]
 author = "Tazzo"

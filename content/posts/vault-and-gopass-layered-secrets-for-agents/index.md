@@ -1,6 +1,6 @@
 +++
 title = "Vault and gopass: layered secrets for agents that do real work"
-date = 2026-12-31T10:00:00+01:00
+date = 2026-12-31T00:45:00+01:00
 description = "A hybrid Vault and gopass architecture: L1 L2 L3 levels, per-agent certificates, temporary elevation with a confined issuer, least-privilege networking, and verification with keys locked."
 tags = ["agents", "vault", "security", "lab", "architecture"]
 author = "Tazzo"
